@@ -130,9 +130,11 @@ class ErrorTests(unittest.TestCase):
             "$[] $[]",
         )
         for source in sources:
-            with self.subTest(source=source):
-                with self.assertRaisesRegex(ConfigError, "синтаксическая"):
-                    convert(source)
+            with (
+                self.subTest(source=source),
+                self.assertRaisesRegex(ConfigError, "синтаксическая"),
+            ):
+                convert(source)
 
     def test_evaluation_errors(self):
         """Отклонить неверные выражения, ключи и объявления."""
@@ -150,9 +152,11 @@ class ErrorTests(unittest.TestCase):
             "q(слово)": "итоговый словарь",
         }
         for source, message in cases.items():
-            with self.subTest(source=source):
-                with self.assertRaisesRegex(ConfigError, message):
-                    convert(source)
+            with (
+                self.subTest(source=source),
+                self.assertRaisesRegex(ConfigError, message),
+            ):
+                convert(source)
 
     def test_error_position(self):
         """Указать строку и столбец проблемного фрагмента."""

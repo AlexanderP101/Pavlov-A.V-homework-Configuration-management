@@ -30,6 +30,7 @@ class ConfigError(ValueError):
     """Ошибка конфигурации с позицией во входном тексте."""
 
     def __init__(self, message, position):
+        """Добавить координаты к сообщению об ошибке."""
         super().__init__(
             f"Строка {position.line}, столбец {position.column}: {message}"
         )
@@ -59,6 +60,7 @@ class Evaluator(Transformer_NonRecursive):
     """Вычислить значения дерева разбора в порядке объявления констант."""
 
     def __init__(self):
+        """Создать таблицу констант для одного документа."""
         super().__init__()
         self.constants = {}
 

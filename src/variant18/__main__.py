@@ -16,7 +16,7 @@ def main():
     parser.parse_args()
 
     try:
-        result = convert(sys.stdin.read())
+        result = convert(sys.stdin.buffer.read().decode("utf-8"))
         sys.stdout.write(result)
     except (ConfigError, OSError, UnicodeError) as error:
         print(f"Ошибка: {error}", file=sys.stderr)
