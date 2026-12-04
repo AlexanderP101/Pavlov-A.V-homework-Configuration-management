@@ -1,0 +1,30 @@
+start: definition* value
+definition: "(" "define" NAME value ")"
+
+?value: SCIENTIFIC -> number
+      | STRING     -> string
+      | dictionary
+      | expression
+
+dictionary: "$[" [entry ("," entry)* ","?] "]"
+entry: NAME ":" value
+
+expression: "^{" item* "}"
+?item: value
+     | INTEGER -> number
+     | NAME    -> reference
+     | OPERATOR
+     | MOD
+
+SCIENTIFIC.2: /[+-]?\d+\.?\d*[eE][+-]?\d+/
+INTEGER: /[+-]?\d+/
+NAME: /[a-z][a-z0-9_]*/
+STRING.2: /q\([^)]*\)/
+OPERATOR: "+" | "-" | "*" | "/"
+MOD.2: "mod()"
+COMMENT.2: /(?m:^[ \t]*=begin[ \t]*\r?\n(?s:.*?)^[ \t]*=cut[ \t]*(?=\r?$))/
+
+%import common.WS_INLINE
+%ignore WS_INLINE
+%ignore /\r?\n/
+%ignore COMMENT
