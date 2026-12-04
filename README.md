@@ -7,8 +7,9 @@
 
 ## Установка и запуск
 
-Требуются Python 3.11 или новее и оболочка POSIX. Отдельная компиляция для
-проекта на Python не требуется. Команды выполняются из корня репозитория.
+Требуется Python 3.11 или новее. Команды выполняются из корня репозитория.
+
+### Linux, macOS и WSL
 
 ```sh
 python3 -m venv .venv
@@ -23,6 +24,20 @@ PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
 `.venv/bin/python`. Ввод и вывод работают в UTF-8. При успехе код завершения
 равен `0`. Ошибки чтения, синтаксиса и вычисления выводятся в stderr, код
 завершения равен `1`. Ошибки аргументов командной строки дают код `2`.
+
+### Windows PowerShell
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH = "src"
+$env:PYTHONUTF8 = "1"
+cmd /c ".venv\Scripts\python.exe -m variant18 < examples\web-server.conf"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Для других примеров подставьте `greenhouse.conf` или `warehouse.conf` в
+команду `cmd /c`. Команды с `$env:` выполняются в каждом новом окне PowerShell.
 
 ## Синтаксис
 

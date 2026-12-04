@@ -22,10 +22,14 @@ def decode(source):
 
 
 def run_cli(source):
-    """Запустить программу штатным скриптом с указанным stdin."""
-    env = {**os.environ, "PYTHON": sys.executable}
+    """Запустить конвертер как модуль Python с указанным stdin."""
+    env = {
+        **os.environ,
+        "PYTHONPATH": str(PROJECT / "src"),
+        "PYTHONUTF8": "1",
+    }
     return subprocess.run(
-        [str(PROJECT / "run.sh")],
+        [sys.executable, "-m", "variant18"],
         cwd=PROJECT.parent,
         input=source,
         capture_output=True,
